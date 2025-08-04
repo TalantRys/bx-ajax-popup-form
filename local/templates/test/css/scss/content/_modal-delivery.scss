@@ -1,0 +1,18 @@
+@use '../vars' as v;
+@use '../mixins' as m;
+
+.cities-content {
+  @include m.line-height(16, 32);
+
+  &__col {
+    border-radius: 5px;
+    overflow: hidden;
+    color: v.$dark-color;
+
+    div {
+      padding: 12px 24px;
+      border-bottom: 1px solid #e7e7e7;
+      background-color: v.$gray-color-3;
+    }
+  }
+}

@@ -1,0 +1,124 @@
+@use '../vars' as v;
+@use '../mixins' as m;
+
+.card {
+  @include m.flex(column);
+  --card-gap: 11px;
+
+  @include m.media('>=tablet') {
+    --card-gap: 20px;
+  }
+
+  a,
+  a:hover,
+  a:focus {
+    text-decoration: none; //bootstrap clear
+  }
+
+  // .card__top
+  &__top {
+    position: relative;
+  }
+
+  &__fast-view {
+
+    // .card__fast-view-btn
+    &-btn {
+      padding-right: 8px;
+      font-size: 12px;
+      top: 8px;
+      right: 8px;
+      color: white;
+    }
+
+    // .card__fast-view-icon
+    &-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  // .card__img
+  &__img {
+    position: relative;
+
+    @include m.media('<over-phone') {
+      aspect-ratio: 4/2.68;
+      display: block;
+    }
+
+    &::before,
+    img {
+      border-radius: 5px;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      background: linear-gradient(180deg, rgba(54, 56, 66, 0.32) 0%, rgba(54, 56, 66, 0) 31.74%);
+      inset: 0;
+      z-index: 1;
+    }
+  }
+
+  // .card__body
+  &__body {
+    margin: 12px 0 15px;
+    @include m.flex(column);
+    flex: 1 1;
+    color: v.$dark-color;
+
+    @include m.media('>=over-phone') {
+      margin: 16px 0 27px;
+    }
+  }
+
+  // .card__name
+  &__name {
+    @include m.font-size(20, 28);
+
+    @include m.media('>=over-phone') {
+      @include m.font-size(24, 32);
+    }
+  }
+
+  // .card__note
+  &__note {
+    @include m.font-size(14);
+    margin-top: 5px;
+
+    @include m.media('>=over-phone') {
+      @include m.font-size(16);
+    }
+  }
+
+  // .card__bottom
+  &__bottom {
+    @include m.flex($gap: var(--card-gap));
+  }
+
+  // .card__btn
+  &__btn {
+    flex: 1 1;
+    padding-left: 10px;
+    padding-right: 10px;
+
+    &:first-child {
+      flex-basis: calc(49% - (var(--card-gap) / 2));
+    }
+
+    &:last-child {
+      flex-basis: calc(51% - (var(--card-gap) / 2));
+    }
+
+    @include m.media('>=over-phone') {
+      &:first-child {
+        flex-basis: calc(52% - (var(--card-gap) / 2));
+      }
+
+      &:last-child {
+        flex-basis: calc(49% - (var(--card-gap) / 2));
+      }
+    }
+  }
+}

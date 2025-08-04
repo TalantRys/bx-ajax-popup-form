@@ -1,0 +1,43 @@
+@use '../bundle' as *;
+
+.search-form {
+
+  $search-padding: 16px;
+  // .search-form__search
+  &__search {
+    position: relative;
+
+    .form-control {
+      padding: {
+        left: $search-padding;
+        right: $search-padding;
+      };
+      height: 36px;
+      border-radius: 5px;
+      border-color: white;
+      box-shadow: none;
+      margin-bottom: 0;
+
+      &::placeholder {
+        color: $gray-color-2;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+  }
+
+  // .search-form__search-icon
+  &__search-icon {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: $search-padding;
+    border: 0;
+    background-image: url('/images/search-line.svg');
+    background-color: transparent;
+  }
+}

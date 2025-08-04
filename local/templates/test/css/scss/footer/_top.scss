@@ -1,0 +1,43 @@
+@use '../bundle' as *;
+@use 'sass:map';
+
+.footer-top {
+  margin-bottom: 32px;
+
+  @include media('>=over-tablet') {
+    margin-bottom: 24px;
+  }
+
+  // .footer-top__container
+  &__container {}
+
+  // .footer-top__row
+  &__row {
+    @include flex(column, '', '', 32px);
+
+    @include media('>=over-tablet') {
+      @include flex(row, space-between, center, 10px);
+    }
+  }
+
+  // .footer-top__list
+  &__list {
+    @include font-size(14, 20);
+    @include flex(row, space-between, center, 20px 5px);
+    flex-wrap: wrap;
+
+    @include media('>=over-tablet') {
+      flex: 0 1 746px;
+      margin-left: auto;
+      gap: 10px;
+    }
+
+    li {
+      @include flex(row, '', center);
+
+      @include media('<tablet') {
+        flex: 1 1 calc(50% - 5px / 2);
+      }
+    }
+  }
+}

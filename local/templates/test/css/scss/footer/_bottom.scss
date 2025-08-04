@@ -1,0 +1,35 @@
+@use '../bundle' as *;
+@use 'sass:list';
+@use 'sass:map';
+
+.footer-bottom {
+  @include font-size(14, 18);
+
+  // .footer-bootom__grid
+  &__grid {
+    @include grid(1, 1fr, list.nth($gap, 1));
+
+    @include media('>=phone') {
+      gap: 20px 32px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include media('>=over-tablet') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+
+  // .footer-bottom__column
+  &__column {
+    @include media('>=phone') {
+      &:first-child {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  // .footer-bottom__oferta
+  &__oferta {
+    @include font-size(12, 18);
+  }
+}

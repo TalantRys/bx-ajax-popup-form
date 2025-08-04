@@ -1,0 +1,22 @@
+/*!
+* ------- WARNING!
+* ------- CSS have been written in SCSS
+* ------- I'm recommend change style only in .scss, then compile it to .css, .min.css
+*
+* P.S. i have been used Gulp with npm (check package.json)
+*/
+
+@forward 'scss/reset';
+@forward 'scss/base';
+
+@forward 'scss/header/';
+@forward 'scss/card';
+@forward 'scss/form';
+@forward 'scss/slider-block';
+@forward 'scss/slide-content';
+@forward 'scss/main-page';
+
+// another styles for content
+@forward 'scss/content/';
+
+@forward 'scss/footer/';

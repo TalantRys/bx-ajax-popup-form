@@ -1,0 +1,192 @@
+@use '../bundle' as *;
+
+.feedback {
+  &__container {
+    @include media('<over-phone') {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+
+.form-with-img {
+  $label-color: $gray-color-2;
+  $input-color: $gray-color-1;
+  $placeholder-color: #AAAAAA;
+  $dark-blue-color: #0372BA;
+
+  &.form {
+    color: #fff;
+    background-color: $blue-color;
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    margin-top: 32px;
+    @include grid-plus(0.6fr 0.41fr, 32px);
+
+    @include media('<desktop') {
+      margin-top: 22px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include media('<over-tablet') {
+      margin-top: 0;
+      grid-template-columns: 1fr;
+    }
+
+    @include media('<over-phone') {
+      border-radius: 0;
+      gap: 20px;
+      padding: 20px 16px 32px;
+    }
+  }
+
+  & .form {
+
+    // .form__wrapper
+    &__wrapper {
+      order: 2;
+
+      @include media('>=over-tablet') {
+        order: 1;
+      }
+    }
+
+    // .form__img-wrapper
+    &__img-wrapper {
+      position: relative;
+      order: 1;
+
+      margin: {
+        top: -20px;
+        left: -16px;
+        right: -16px;
+      }
+
+      @include media('>=over-phone') {
+        margin: {
+          top: 0;
+          left: 0;
+          right: 0;
+        }
+      }
+
+      @include media('>=over-tablet') {
+        top: -14%;
+        height: 114%;
+        order: 2;
+      }
+
+      @include media('>=desktop') {
+        top: -24%;
+        height: 124%;
+      }
+
+      img {
+        @include media('>=over-phone') {
+          border-radius: 10px;
+        }
+
+        @include media('>=over-tablet') {
+          position: absolute;
+        }
+      }
+    }
+
+    // .form__top
+    &__top {
+      margin-bottom: 24px;
+
+      @include media('<over-phone') {
+        margin-bottom: 32px;
+      }
+    }
+
+    // .form__title
+    &__title {
+      font-family: Arial;
+
+      @include media('>=over-phone') {
+        @include font-size(32, 38);
+      }
+    }
+
+    // .form__description
+    &__description {
+      @include media('<over-phone') {
+        margin-top: 8px;
+      }
+
+      // .form__description-img
+      &-img {}
+
+      // .form__description-text
+      &-text {
+        color: inherit;
+      }
+    }
+
+    // .form__inputs
+    &__inputs {
+      column-gap: 32px;
+      margin-bottom: 20px;
+
+      @include media('<over-phone') {
+        row-gap: 24px;
+        margin-bottom: 32px;
+      }
+    }
+
+    // .form__label
+    &__label {
+      display: none;
+    }
+
+    // .form__input
+    &__input {
+      padding: 16px 20px;
+    }
+
+    // .form__error
+    &__error {
+      color: #fff;
+    }
+
+    // .form__bottom
+    &__bottom {
+      @include grid(6, 1fr, 20px 32px, '', center);
+    }
+
+    &__politic,
+    &__submit {
+      grid-column: 1/-1;
+
+      @include media('>=desktop') {
+        grid-column: span 3;
+      }
+    }
+
+    // .form__politic
+    &__politic {
+      @include font-size(12, 16);
+      color: inherit;
+      opacity: 0.729;
+      margin-bottom: 0;
+
+      &-privacy {
+        color: #fff;
+      }
+    }
+
+    // .form__submit
+    &__submit {
+      background-color: $dark-blue-color;
+      border-color: $dark-blue-color;
+      max-width: none;
+
+      @include media('>=desktop') {
+        max-width: 283px;
+      }
+    }
+  }
+}

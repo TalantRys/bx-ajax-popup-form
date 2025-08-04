@@ -1,0 +1,308 @@
+@use '../bundle' as *;
+
+.form {
+  $label-color: $gray-color-2;
+  $input-color: $gray-color-1;
+  $placeholder-color: #AAAAAA;
+
+  /*---------------------------КРУЖОК ЗАГРУЗКИ*/
+  &::before,
+  &::after {
+    content: '';
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+
+  &::before {
+    position: absolute;
+    // background-color: rgba(0, 0, 0, 0.5);
+    z-index: 6;
+    inset: 0;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 6;
+    width: 50px;
+    height: 50px;
+    border: 5px solid $blue-color;
+    border-bottom-color: white;
+    border-radius: 50%;
+    inset: 0;
+    margin: auto;
+  }
+
+  &._loading {
+    position: relative;
+
+    &::before,
+    &::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &::after {
+      animation: rotation 1s linear infinite;
+    }
+  }
+
+  @keyframes rotation {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  /*---------------------------КРУЖОК ЗАГРУЗКИ*/
+
+  // .form__top
+  &__top {
+    margin-bottom: 24px;
+
+    @include media('>=over-phone') {
+      margin-bottom: 32px;
+    }
+  }
+
+  // .form__title
+  &__title {
+    @include title(24, 32);
+  }
+
+  // .form__description
+  &__description {
+    margin-top: 16px;
+    @include flex;
+    align-items: center;
+
+    @include media('>=over-phone') {
+      margin-top: 12px;
+    }
+
+    // .form__description-img
+    &-img {
+      width: 36px;
+      height: 36px;
+      display: block;
+      margin-right: 16px;
+    }
+
+    // .form__description-text
+    &-text {
+      color: $gray-color-1;
+      @include font-size(14, 18);
+    }
+  }
+
+  // .form__inputs
+  &__inputs {
+    @include grid(6, 1fr, 20px 24px);
+    margin-bottom: 24px;
+
+    @include media('>=over-phone') {
+      margin-bottom: 32px;
+    }
+  }
+
+  // .form__item
+  &__item {
+    @include flex(column);
+    grid-column: span 3;
+
+    // .form__item_small    
+    &_small {
+      grid-column: span 2;
+    }
+
+    // .form__item_long
+    &_long {
+      grid-column: 1/-1;
+    }
+
+    @include media('<over-phone') {
+
+      &,
+      &_small {
+        grid-column: 1/-1;
+      }
+    }
+  }
+
+  // .form__label
+  &__label {
+    @include font-size(14, 18);
+    padding-bottom: 8px;
+    color: $label-color;
+  }
+
+  // .form__label-required-star
+  &__label-required-star {
+    color: $blue-color;
+  }
+
+  // .form__input
+  &__input {
+    background-color: #fff;
+    border: 1px solid #ECECEC;
+    padding: 11px 16px;
+    border-radius: 5px;
+    color: $input-color;
+    @include line-height(16, 20);
+    @include trans(border-color);
+
+    &:focus {
+      border-color: $blue-color;
+    }
+
+    &::placeholder {
+      color: $placeholder-color;
+    }
+
+    &_error {
+      border-color: $red-color;
+      margin-bottom: 4px;
+    }
+  }
+
+  // .form__select
+  &__select {
+    @extend .form__input;
+  }
+
+  // .form__textarea
+  &__textarea {
+    @extend .form__input;
+    height: 82px;
+    resize: vertical
+  }
+
+  // .form__error
+  &__error {
+    color: $red-color;
+    @include font-size(14, 18);
+  }
+
+  // .form__bottom
+  &__bottom {
+    @include flex(column);
+  }
+
+  // .form__politic
+  &__politic {
+    margin-bottom: 16px;
+    color: $gray-color-2;
+    @include font-size(14, 20);
+
+    @include media('>=over-phone') {
+      @include line-height(14, 18);
+
+      .fancybox-container & {
+        max-width: 60%;
+      }
+    }
+
+    &-privacy {}
+  }
+
+  // .form__submit
+  &__submit {
+    max-width: 220px;
+    font-weight: 700;
+
+    @include media('>=over-phone') {
+      max-width: 209px;
+    }
+
+    .form:not(.form-with-img) & {
+      @include line-height(14, 24);
+    }
+  }
+
+  @at-root {
+
+    // styles for Choices.js (optional)
+    .choices {
+      @extend .form__select;
+      padding: 0;
+
+      &:not(.form__input_error) {
+        margin-bottom: 0;
+      }
+
+      &[data-type*=select-one] {
+        &::after {
+          border: none;
+          width: 24px;
+          height: 24px;
+          background-color: transparent;
+          background-image: url('/include/svg-sprites-css.svg#arrow');
+          @include trans(transform);
+          transform: translateY(-50%);
+          margin-top: 0;
+          right: 16px;
+        }
+
+        &.is-open {
+          &::after {
+            margin-top: 0;
+            transform: translateY(-50%) rotate(180deg);
+          }
+        }
+
+        .choices__inner {
+          padding-bottom: 12px;
+        }
+      }
+
+
+      &__inner {
+        @extend .form__select;
+        background-color: #fff;
+        font-size: inherit;
+        min-height: initial;
+        border: none;
+
+        .is-open &,
+        .is-focused & {
+          border-radius: inherit;
+          border-color: inherit;
+        }
+      }
+
+      &__list {
+        &--single {
+          padding: {
+            left: 0;
+            top: 0;
+            bottom: 0;
+          }
+        }
+
+        &--dropdown,
+        &[aria-expanded] {
+          margin-top: 6px;
+          border: none;
+          border-radius: 10px;
+          box-shadow: 0px 5px 30px 0px rgba(17, 17, 17, 0.102);
+
+          .is-open & {
+            border-color: #fff;
+          }
+
+          .choices__item {
+            padding: {
+              left: 16px;
+              right: 16px;
+            }
+
+            &--selectable {
+              &.is-highlighted {
+                color: $blue-color;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

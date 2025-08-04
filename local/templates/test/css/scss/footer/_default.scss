@@ -1,0 +1,42 @@
+@use '../bundle' as *;
+@use 'sass:map';
+
+.footer {
+  background-color: $dark-color;
+  color: #fff;
+  padding: 32px 0;
+
+  @include media('>=tablet') {
+    padding: 24px 0 32px;
+  }
+
+  a {
+
+    &:not(.itb-copyright__popup a),
+    &:not(.itb-copyright__popup a):focus {
+      color: currentColor;
+    }
+  }
+
+  &-logo {
+    img {
+      filter: invert(100%) brightness(400%);
+
+      @include media('<phone') {
+        width: 200px;
+      }
+    }
+  }
+
+  &-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+
+    @include media('>=phone') {
+      width: 26px;
+      height: 26px;
+      margin-right: 6px;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+@use '../bundle' as b;
+
+.main-reviews {
+  @include b.media('<over-phone') {
+    .slider-block[data-slider-on-mobile-off=true] .slider-block__slide:not(:last-child) {
+      margin-bottom: 24px;
+    }
+  }
+}

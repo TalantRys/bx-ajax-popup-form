@@ -1,0 +1,115 @@
+@use '../bundle' as *;
+@use 'sass:list';
+@use 'sass:map';
+
+.footer-body {
+  margin-bottom: 16px;
+
+  // .footer-body__grid
+  &__grid {
+    padding: 32px 0;
+
+    border: {
+      top: 1px solid rgba(255, 255, 255, 0.302);
+      bottom: 1px solid rgba(255, 255, 255, 0.302);
+    }
+
+    @include grid(1, 1fr, list.nth($gap, 4));
+
+    @include media('>=over-phone') {
+      gap: list.nth($gap, 1) list.nth($gap, 4);
+      padding: 24px 0;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media('>=over-tablet') {
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+    }
+  }
+
+  // .footer-body__column
+  &__column {
+    @include media('>=over-phone') {
+
+      // .footer-body__column_large
+      &_large {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  // .footer-body__column-wrapper
+  &__column-wrapper {
+
+    .footer-body__column_large & {
+      @include grid(2, minmax(0, 1fr), 12px 11px);
+
+      @include media('>=over-phone') {
+        gap: list.nth($gap, 1) list.nth($gap, 4);
+      }
+    }
+  }
+
+  // .footer-body__column-title
+  &__column-title {
+    display: block;
+    @include font-size(16, 24, 700);
+    margin-bottom: 16px;
+
+    @include media('>=over-phone') {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+  }
+
+  // .footer-body__column-list
+  &__column-list {
+   @include media('<over-phone') {
+      @include flex(column);
+      flex-wrap: wrap;
+      /* ----------------- spacing between li in one column */
+      height: calc(84px + 11px);
+      margin-bottom: -11px;
+      gap: 11px;
+
+      .footer-body__column_large & {
+        display: block;
+        height: auto;
+        margin-bottom: 0;
+      }
+    }
+
+    li {
+      &:not(:last-child) {
+        margin-bottom: 12px;
+      }
+      .footer-body__column_large & {
+
+        &:not(:last-child) {
+          margin-bottom: 12px;
+        }
+      }
+     @include media('<over-phone') {
+        width: calc(50% - 11px / 2);
+        &:not(:last-child) {
+          margin-bottom: 0;
+        }
+        .footer-body__column_large & {
+          width: auto;
+
+          &:not(:last-child) {
+            margin-bottom: 11px;
+          }
+        }
+      }
+    }
+
+    a {
+      @include line-height(16, 24);
+
+     @include media('<over-phone') {
+        @include font-size(14);
+      }
+    }
+  }
+}

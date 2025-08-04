@@ -1,0 +1,50 @@
+@use '../bundle' as *;
+
+
+#success-form {
+  &.fancybox-content {
+    padding: rem(24) rem(16);
+
+    @include media('>=over-phone') {
+      padding: rem(32);
+    }
+  }
+
+  .fancybox-close-small {
+    display: none;
+  }
+}
+
+.form-success {
+  text-align: center;
+  @include flex(column, center, center);
+
+  & .form {
+    &__title {
+      @include media('<over-phone') {
+        margin-bottom: 7px;
+        @include font-size(20, 24);
+      }
+    }
+  }
+
+  .icon-check-round {
+    width: rem(56);
+    height: rem(56);
+    margin-bottom: 24px;
+
+    @include media('<over-phone') {
+      margin-bottom: 16px;
+    }
+  }
+
+  p {
+    @include font-size(18, 24);
+    margin-bottom: 24px;
+
+    @include media('<over-phone') {
+      @include font-size(16, 24);
+      margin-bottom: 16px;
+    }
+  }
+}

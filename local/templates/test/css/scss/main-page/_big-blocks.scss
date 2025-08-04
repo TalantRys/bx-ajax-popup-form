@@ -1,0 +1,52 @@
+@use '../bundle' as *;
+@use 'sass:map';
+
+.big-blocks {
+  margin-left: -15px;
+  margin-right: -15px;
+
+  @include media('>=phone') {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  // .big-blocks__row
+  &__row {
+    display: grid;
+    gap: 20px 11px;
+
+    @include media('>=phone') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media('>=tablet') {
+      gap: 32px;
+    }
+  }
+
+  // .big-blocks__card
+  &__card {
+   @include media('<phone') {
+      border-radius: 0;
+    }
+  }
+
+  // .big-blocks__img
+  &__img {
+    aspect-ratio: 1/.765;
+  }
+
+  // .big-blocks__name
+  &__name {
+    left: rem(20);
+    right: rem(20);
+    bottom: rem(18);
+
+    @include media('>=tablet') {
+      left: rem(32);
+      right: rem(32);
+      bottom: rem(32);
+      @include font-size(24, 28);
+    }
+  }
+}

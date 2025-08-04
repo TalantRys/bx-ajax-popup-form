@@ -1,0 +1,136 @@
+@use '../bundle' as *;
+@use 'sass:map';
+@use 'sass:list';
+@use 'sass:color';
+
+.mobile-menu {
+  @include flex(column);
+
+  // .mobile-menu__item
+  &__item {
+    padding: 20px 0;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  // .mobile-menu__accordion
+  &__accordion {
+    position: relative;
+
+    summary {
+      @include flex(row, '', center, 8px);
+      @include font-size(14, 24);
+      @include trans(padding-left);
+      overflow-x: hidden;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        background-color: $blue-color;
+        mask-image: url('/include/svg-sprites-css.svg#close-icon');
+        translate: -100%;
+        opacity: 0;
+        transition: translate .3s ease, opacity .3s ease;
+      }
+    }
+
+    // .mobile-menu__accordion_depth_1
+    &_depth_1[open] {
+      >summary {
+        padding-left: 32px;
+
+        &::before {
+          translate: 0;
+          opacity: 1;
+        }
+
+        >.mobile-menu__icon {
+          opacity: 0;
+          translate: 100%;
+        }
+      }
+    }
+
+    &:not(&_depth_1) {
+      &[open] {
+        >summary {
+          font-weight: 700;
+        }
+
+        >summary .mobile-menu__link {
+          color: $blue-color;
+        }
+
+        >summary .mobile-menu__icon {
+          rotate: -90deg;
+          fill: $blue-color;
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // .mobile-menu__link
+  &__link {
+    color: $dark-color;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @include font-size(18, 24);
+    @include trans($type: linear);
+
+    &:hover,
+    &:focus {
+      color: $dark-color;
+      text-decoration: none;
+    }
+  }
+
+  // .mobile-menu__icon
+  &__icon {
+    fill: $dark-color;
+    rotate: -180deg;
+    margin-left: auto;
+    flex-shrink: 0;
+    @include trans(all);
+  }
+
+  //.mobile-menu__sub-menu
+  &__sub-menu {
+    opacity: 0;
+    @include trans(opacity);
+    padding-top: 20px;
+
+    //.mobile-menu__sub-menu_depth_2
+    &_depth_2 {
+      padding-top: 16px;
+    }
+
+    & .mobile-menu__item {
+      text-transform: initial;
+      font-weight: 400;
+    }
+
+    &_depth_1>.mobile-menu__item {
+      padding: {
+        top: 16px;
+        bottom: 16px;
+      }
+    }
+
+    &_depth_2 .mobile-menu__item {
+      padding: {
+        top: 12px;
+        bottom: 12px;
+        left: 16px;
+      }
+    }
+
+    .mobile-menu__accordion[open]>& {
+      opacity: 1;
+    }
+  }
+}

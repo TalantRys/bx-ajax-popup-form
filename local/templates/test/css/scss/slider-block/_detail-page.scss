@@ -1,0 +1,57 @@
+// UNCOMMENT THIS FILE IN ./_index.scss on adding slider in catalog detail
+
+@use '../vars' as v;
+@use '../mixins' as m;
+
+@include m.class-modify('.slider-block', 'type_detail') {
+
+  // .slider-block__top
+  &__top {
+
+    &-left,
+    &-right {
+    }
+
+    &-left {
+    }
+
+    &-right {
+    }
+
+    &-bottom {
+    }
+
+    &-link {
+    }
+  }
+
+  &__title,
+  &__description {
+  }
+
+  // .slider-block__title
+  &__title {}
+
+  // .slider-block__arrows
+  &__arrows {
+  }
+
+  // .slider-block__arrow
+  &__arrow {
+
+    // position: static;
+    &_prev {}
+
+    &_next {}
+  }
+
+  // .slider-block__description
+  &__description {
+  }
+
+  // .slider-block__slides
+  &__slides {}
+
+  // .slider-block__slide
+  &__slide {}
+}

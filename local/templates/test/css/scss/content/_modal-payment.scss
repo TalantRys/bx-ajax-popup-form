@@ -1,0 +1,9 @@
+@use '../vars' as v;
+@use '../mixins' as m;
+
+.payment-grid {
+  &__block{
+    margin-bottom: 8px;
+    height: 54px;
+  }
+}

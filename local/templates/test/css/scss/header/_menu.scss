@@ -1,0 +1,211 @@
+@use '../bundle' as *;
+@use 'sass:map';
+@use 'sass:list';
+@use 'sass:color';
+
+.header-menu {
+  $menu-width: 366px;
+  position: relative;
+  @include flex($ai: center);
+
+  ._hidden,
+  ._secondary ._hidden {
+    display: none;
+  }
+
+  ._secondary {}
+
+  // .header-menu__main-item
+  &__main-item {
+    position: relative;
+    padding: 16px 24px;
+    white-space: nowrap;
+    @include flex($gap: 8px);
+    @include font-size(14, 24, 700);
+
+    &::before {
+      position: absolute;
+      content: "";
+      z-index: 5;
+    }
+
+    &_catalog {
+      background-color: $blue-color;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 24px;
+        height: 24px;
+        background-image: url('/include/svg-sprites-css.svg#burger-icon');
+        @include trans(rotate);
+      }
+
+      &:hover {
+        &::after {
+          background-image: url('/include/svg-sprites-css.svg#close-icon');
+          rotate: 360deg;
+        }
+      }
+    }
+  }
+
+  // .header-menu__main-link
+  &__main-link {
+    text-transform: uppercase;
+    color: #fff;
+
+    ._secondary & {
+      text-transform: initial;
+    }
+
+    &:hover,
+    &:focus {
+      color: #fff;
+    }
+  }
+
+  // .header-menu__more-btn
+  &__more-btn {
+    @extend .header-menu__main-link;
+    background-color: transparent;
+    letter-spacing: .3rem;
+    padding: 0;
+  }
+
+  // .header-menu__icon
+  &__icon {
+    @include trans(fill);
+    fill: #fff;
+    width: 24px;
+    height: 24px;
+    rotate: -90deg;
+    flex-shrink: 0;
+  }
+
+  // .header-menu__wrapper
+  &__wrapper {
+    box-shadow: 0px 5px 30px 0px hsla(0, 0%, 7%, 0.051);
+    border-radius: list.nth($bradius, 2);
+    display: grid;
+    position: absolute;
+    z-index: 5;
+    top: 100%;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4%);
+    @include trans;
+
+    .header-menu ._more & {
+      left: unset;
+      right: 0;
+    }
+
+    @media (any-hover: hover) {
+      .header-menu li:hover>&,
+      .header-menu.--show_secondary ._more:hover>& {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+    @media (any-hover: none) {
+      .header-menu.--show_secondary ._more >& {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  &__sub-menu {
+    width: $menu-width;
+    padding: 14px 0 18px;
+    height: 100%;
+    max-height: 464px;
+    margin-top: 8px;
+    background-color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    @include flex(column);
+    @include scrollbars(10px, $blue-color-2, transparent);
+
+    &._secondary {
+      width: 13.5rem;
+    }
+
+    &::after {
+      position: absolute;
+      content: "";
+      z-index: 5;
+    }
+
+    &_depth_2 {
+      border-radius: list.nth($bradius, 2);
+
+      li>.header-menu__wrapper {
+        top: 0;
+        bottom: 0;
+        left: 100%;
+        transform: translateY(0);
+
+        &::before {
+          content: "";
+          position: absolute;
+          border-right: 1px solid rgba(42, 122, 214, .502);
+          top: 32px;
+          bottom: 32px;
+          left: 0;
+          z-index: 6;
+        }
+      }
+    }
+
+    &_depth_3 {
+      border-left: 1px solid #fff;
+      border-radius: 0 list.nth($bradius, 2) list.nth($bradius, 2) 0;
+    }
+
+    &_depth_2 .header-menu__icon {
+      rotate: -180deg;
+      fill: color.change($dark-color, $alpha: .73);
+    }
+
+    &_depth_2:has(> .header-menu__item.parent:hover) {
+      border-radius: list.nth($bradius, 2) 0 0 list.nth($bradius, 2);
+    }
+  }
+
+  // .header-menu__item
+  &__item,
+  ._secondary &__main-item {
+    position: static;
+    padding: 12px 32px;
+    @include flex(row, space-between, center, 16px);
+    // width: $menu-width;
+
+    &:hover {
+      .header-menu__icon {
+        fill: $blue-color;
+      }
+    }
+  }
+
+  // .header-menu__link
+  &__link,
+  ._secondary &__main-link {
+    color: $dark-color;
+    flex: 1 1 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @include font-size(18, 24, 400);
+    @include trans($type: linear);
+
+    &:hover {
+      font-weight: 700;
+      color: $blue-color;
+    }
+  }
+}
